@@ -1,5 +1,6 @@
 mod day01;
 mod day02;
+mod day03;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     match std::env::args().nth(1).as_deref() {
@@ -13,7 +14,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{part1}");
             println!("{part2}");
         }
-        Some(_) => return Err("usage: cargo run -- [1|2]".into()),
+        Some("3") => {
+            let (part1, part2) = day03::run()?;
+            println!("{part1}");
+            println!("{part2}");
+        }
+        Some(_) => return Err("usage: cargo run -- [1|2|3]".into()),
     }
 
     Ok(())
